@@ -1,0 +1,54 @@
+<!-- Map Section -->
+<div class="position-relative border rounded shadow-sm overflow-hidden">
+  <div
+    #mapcontainer
+    style="width: 100%; height: 200px;">
+  </div>
+
+  <!-- Zoom Controls -->
+  <div class="position-absolute top-0 end-0 m-2 d-flex flex-column bg-white">
+    <button class="btn btn-sm btn-light mb-1 shadow-sm" (click)="zoomIn()">+</button>
+    <button class="btn btn-sm btn-light mb-1 shadow-sm" (click)="zoomOut()">−</button>
+    <button class="btn btn-sm btn-light shadow-sm" (click)="resetMap()">⟳</button>
+  </div>
+
+  <!-- Address Legend -->
+  <div
+    class="position-absolute bottom-0 px-2 py-1 bg-dark bg-opacity-75 rounded-pill text-white d-flex align-items-center gap-2 small shadow-sm text-truncate"
+    style="width: 90%; left: 5%;">
+    <i class="bi bi-geo-alt-fill text-danger"></i>
+    <span class="text-truncate">
+      {{ selectedLocation?.address || 'Fetching location...' }}
+    </span>
+  </div>
+</div>
+
+<!-- Search + Set -->
+<div class="position-relative m-2">
+  <input
+    type="text"
+    class="form-control form-control-sm"
+    placeholder="Enter location"
+    [(ngModel)]="typedLocation"
+    (input)="onLocationInput()"
+  />
+
+  <!-- Suggestions -->
+  <ul *ngIf="suggestions.length"
+      class="list-group position-absolute w-100 shadow"
+      style="z-index: 1000; max-height: 200px; overflow-y: auto;">
+    <li
+      class="list-group-item list-group-item-action"
+      *ngFor="let s of suggestions"
+      (click)="selectSuggestion(s)">
+      {{ s.description }}
+    </li>
+  </ul>
+</div>
+
+<div class="d-flex justify-content-end gap-2 px-2 pb-2">
+  <button class="btn btn-sm btn-secondary" (click)="close()">Cancel</button>
+  <button class="btn btn-sm btn-success" (click)="confirmLocation()" [disabled]="!selectedLocation">
+    Set
+  </button>
+</div>

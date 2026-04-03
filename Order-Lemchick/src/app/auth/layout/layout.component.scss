@@ -1,0 +1,28 @@
+/* layout.component.scss */
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden; /* prevent page scroll */
+}
+
+app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1050; /* make sure it's above everything */
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  width: 100%;       /* full width */
+  margin: 0;          /* remove any margin */
+  padding: 0;         /* remove side padding */
+}
+
+.content-area {
+  height: calc(100vh - 60px); /* subtract header height */
+  overflow-y: auto;
+  background-image: url('/assets/pgbg.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+

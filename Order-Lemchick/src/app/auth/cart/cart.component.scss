@@ -1,0 +1,303 @@
+/* ========== CART CARD ========== */
+.cart-card {
+  position: relative;
+  padding: 12px 10px;
+  margin-bottom: 2px;
+  background: #fff;
+  border: 1px solid #C5C5C5;
+  border-radius: 10px;
+  border-top-right-radius: 0;
+
+  /* FIX: Make left + right align properly */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cart-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.right-controls {
+  width: 110px;     /* FIXED WIDTH AREA */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.unit-label {
+  display: inline-block;
+  min-width: 35px;     /* makes 300g and 1 unit equal width */
+  text-align: left;    /* keep left aligned */
+}
+
+.mini-price {
+  margin-right: 0 !important;
+}
+.right-controls .d-flex {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+
+.total-card {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-radius: 12px;
+  border: none;
+}
+
+.total-card .label,
+.total-card .value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff !important;
+}
+
+/* Remove Button */
+.remove-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+background: #F8D7DA;
+
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+
+  /* Rounded bottom-left corner */
+  border-bottom-left-radius: 6px;
+}
+
+/* Hover effect */
+.remove-btn:hover {
+  background: #dc3545; /* Bootstrap danger red */
+  color: white;        /* Make the "X" visible */
+}
+
+
+/* LEFT INFO */
+.left-info {
+  flex: 1;
+}
+
+.product-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.qty-info {
+  font-size: 13px;
+  color: #666;
+}
+
+.price-text {
+  font-size: 11px;
+  margin-top: 3px;
+  color: #666;
+}
+
+.total-text {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+/* MINUS BUTTON (Light Red) */
+.btn-minus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fdecea;          /* light red */
+  border: 1px solid #f5c2c7;    /* soft red border */
+  font-size: 18px;
+  font-weight: bold;
+  color: #c82333;               /* darker red symbol */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover state */
+.btn-minus:hover {
+  background: #f8d7da;          /* slightly darker light red */
+  border-color: #f1b0b7;
+  transform: scale(1.05);
+}
+
+
+/* PLUS BUTTON (Light Success) */
+.btn-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e6f4ea;          /* light success green */
+  border: 1px solid #c7e6cc;    /* soft green border */
+  font-size: 18px;
+  font-weight: bold;
+  color: #218838;               /* green icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover state */
+.btn-plus:hover {
+  background: #d4edda;          /* darker light green */
+  border-color: #b1dfbb;
+  transform: scale(1.05);
+}
+
+/* Press/Click effect */
+.btn-minus:active,
+.btn-plus:active {
+  transform: scale(0.92);
+}
+
+.qty-value {
+  min-width: 35px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+
+
+.right-controls {
+  display: flex;
+  flex-direction: column;   /* stack qty buttons and price */
+  align-items: flex-end;    /* always right-aligned */
+  margin-right: 20px;
+  margin-left: 15px;
+}
+
+.right-controls .d-flex {
+  justify-content: flex-end; /* keep minus/plus buttons + qty on right */
+}
+
+.mini-price {
+  font-weight: bold;
+  margin-top: 4px;
+  margin-right: 35px;
+  color: #800000;
+}
+.delivery-btn {
+  flex: 1; /* 50% width each */
+  background-color: #d4edda; /* light green */
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s;
+}
+
+.delivery-btn.selected {
+  background-color: #28a745; /* dark green for selected */
+  color: white;
+  border-color: #218838;
+}
+
+.check-btn {
+  width: 22px;
+  height: 22px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #28a745;
+  font-size: 14px;
+}
+
+.delivery-btn.selected .check-btn {
+  color: white;
+  background-color: #155724; /* dark green circle when selected */
+}
+
+
+/* Slot Grid */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* Slot Buttons */
+.slot-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  text-align: center;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.slot-btn:hover {
+  background: #e7f1ff;
+  border-color: #0d6efd;
+}
+
+/* Selected Button */
+.slot-btn.active {
+  background: #0d6efd;
+  color: white;
+  border-color: #0a58ca;
+}
+
+/* Day Title (for schedule slots) */
+.slot-day-title {
+  grid-column: span 3;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-top: 10px;
+  margin-bottom: -2px;
+}
+
+.success-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2); // dim background slightly
+  z-index: 1050;
+}
+
+.success-modal-card {
+  width: 250px; // small square
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}

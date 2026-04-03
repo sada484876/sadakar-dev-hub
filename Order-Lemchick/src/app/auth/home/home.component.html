@@ -1,0 +1,69 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4
+             offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+      <!-- PROMO CARD (Quote Only) -->
+      <div class="promo-card rounded-4 shadow-sm p-3 mb-2 bg-light mt-2">
+        <div class="d-flex align-items-start">
+          <div>
+            <!-- Quote -->
+            <div class="ps-3 border-start border-3 border-warning">
+              <p class="mb-1 fst-italic text-dark">
+                “We’ve planted our ideas — now we wait for orders to water them and watch them grow.”
+              </p>
+              <small class="text-secondary">
+                Every big journey begins with a small seed.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- LOADING SKELETON -->
+      <div *ngIf="loading" class="row g-3">
+        <div class="col-6" *ngFor="let i of [1,2,3,4]">
+          <div class="card shadow-sm border-0 rounded-3 p-3" style="min-height: 120px;">
+            <div class="placeholder-glow h-100 d-flex flex-column justify-content-center align-items-center">
+              <span class="placeholder col-8 mb-2" style="height: 20px;"></span>
+              <span class="placeholder col-6" style="height: 16px;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+
+      <ng-container *ngIf="!loading && categories.length > 0; else noMerchants">
+        <div class="row g-2 mb-1">
+          <div class="col-6" *ngFor="let category of categories">
+            <div class="category-card" (click)="viewCategory(category)"
+              [style.background-image]="'url(' + category.image + ')'">
+
+              <div class="overlay"></div>
+
+              <div class="category-content">
+                <h6 class="category-title">{{ category.name }}</h6>
+                <p class="category-description text-muted small">
+                  {{ category.description }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+
+      <!-- NO MERCHANTS -->
+      <ng-template #noMerchants>
+        <div class="text-center mt-5">
+          <p class="text-muted fw-semibold">
+            "No merchants nearby… yet! Stay tuned, we’re growing fast. 🌱"
+          </p>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

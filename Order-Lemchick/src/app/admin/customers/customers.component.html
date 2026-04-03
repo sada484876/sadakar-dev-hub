@@ -1,0 +1,91 @@
+<div class="container-fluid mb-3">
+  <div class="row">
+    <div class="col-12">
+
+      <h4 class="mb-3">Customers List</h4>
+
+      <!-- ADD CUSTOMER FORM -->
+      <div class="card p-3 mb-4">
+        <h5 class="mb-3">Add New Customer</h5>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label>Name</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="newCustomer.name">
+          </div>
+
+          <div class="col-md-4">
+            <label>Email</label>
+            <input type="email" class="form-control"
+                   [(ngModel)]="newCustomer.email">
+          </div>
+
+          <div class="col-md-3">
+            <label>Phone</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="newCustomer.contact">
+          </div>
+
+          <div class="col-md-1 d-flex align-items-end">
+            <button class="btn btn-primary w-100"
+                    (click)="addCustomer()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMER TABLE -->
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Registered At</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let customer of customers; let i = index">
+            <td>{{ (page - 1) * limit + i + 1 }}</td>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.contact }}</td>
+            <td>{{ customer.createdAt | date:'short' }}</td>
+          </tr>
+
+          <tr *ngIf="!loading && customers.length === 0">
+            <td colspan="5" class="text-center">No customers found</td>
+          </tr>
+
+          <tr *ngIf="loading">
+            <td colspan="5" class="text-center">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- PAGINATION CONTROLS -->
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <div>
+          Page {{ page }} of {{ totalPages }} (Total: {{ total }})
+        </div>
+
+        <div>
+          <button class="btn btn-outline-secondary me-2"
+                  [disabled]="page === 1"
+                  (click)="prevPage()">
+            Prev
+          </button>
+
+          <button class="btn btn-outline-secondary"
+                  [disabled]="page === totalPages"
+                  (click)="nextPage()">
+            Next
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

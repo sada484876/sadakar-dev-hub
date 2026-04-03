@@ -1,0 +1,62 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="p-4 col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4 offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+
+            <div class="d-flex justify-content-center align-items-center" style="height: 200px;">
+                <img src="assets/images/logo.png" alt="Lemchick Logo" class="rounded-circle"
+                    style="height: 120px; width: 120px; object-fit: cover;" />
+            </div>
+            <div class="mb-4 mt-4">
+                <div class="shadow-sm mt-2 p-2 border border-light d-flex align-items-center rounded-2">
+                    <div>
+                        <i
+                            class="borderd-icon-loc bi bi-phone fs-4 rounded-circle p-2 d-flex justify-content-center align-items-center rounded-circle p-2 bg-warning"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" class="form-control secondary-bg-color ms-2" name="contact"
+                            [(ngModel)]="contact" #contactInput="ngModel" required pattern="^[1-9]\d{9}$" maxlength="10"
+                            placeholder="Enter mobile number" [readonly]="otpSent" />
+                        <button *ngIf="!otpSent" class="input-group-text bg-warning border-0 text-white" type="button"
+                            (click)="onSendOTP()" [disabled]="!contactInput.valid || otpSent">
+                            Send OTP
+                        </button>
+                        <button *ngIf="otpSent" class="input-group-text bg-danger border-0 text-white" type="button"
+                            (click)="onResetOTP()">
+                            <i class="bi bi-arrow-clockwise fs-5"></i>
+                        </button>
+                    </div>
+                </div>
+                <div *ngIf="contactInput.invalid && contactInput.touched" class="text-danger mt-1">
+                    Please enter a valid 10-digit mobile number.
+                </div>
+                <!-- OTP Inputs -->
+                <div *ngIf="otpSent">
+                    <div class="d-flex gap-3 mt-3">
+                        <input type="text" maxlength="1" inputmode="numeric" class="form-control text-center fw-bold"
+                            [(ngModel)]="otp[0]" #otp1 (input)="moveNext(otp1, otp2)"
+                            (keydown)="handleBackspace($event, null, otp1)" [class.is-invalid]="invalidOtp">
+
+                        <input type="text" maxlength="1" inputmode="numeric" class="form-control text-center fw-bold"
+                            [(ngModel)]="otp[1]" #otp2 (input)="moveNext(otp2, otp3)"
+                            (keydown)="handleBackspace($event, otp1, otp2)" [class.is-invalid]="invalidOtp">
+
+                        <input type="text" maxlength="1" inputmode="numeric" class="form-control text-center fw-bold"
+                            [(ngModel)]="otp[2]" #otp3 (input)="moveNext(otp3, otp4)"
+                            (keydown)="handleBackspace($event, otp2, otp3)" [class.is-invalid]="invalidOtp">
+
+                        <input type="text" maxlength="1" inputmode="numeric" class="form-control text-center fw-bold"
+                            [(ngModel)]="otp[3]" #otp4 (input)="moveNext(otp4, null)"
+                            (keydown)="handleBackspace($event, otp3, otp4)" [class.is-invalid]="invalidOtp">
+                    </div>
+
+                    <button class="btn btn-success w-100 mt-4 d-flex align-items-center justify-content-center gap-2"
+                        type="button" (click)="verifyOTP()" [disabled]="!isOtpComplete()">
+                        Let's Go
+                        <i class="bi bi-arrow-right fs-4"></i>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

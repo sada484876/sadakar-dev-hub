@@ -1,0 +1,51 @@
+.merchant-card {
+  background: #ffffff;
+  border: 1px solid #f1f1f1;
+  border-left: 4px solid #0d6efd; /* Highlight */
+}
+
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+  z-index: 2000 !important;
+}
+
+.border-bottom:last-child {
+  border-bottom: none !important;
+}
+
+.modal-content {
+  border-radius: 16px;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.merchant-card {
+  background: #ffffff;
+  border: 1px solid #f1f1f1;
+  border-left-width: 5px;
+  border-left-style: solid;
+}
+
+/* Status-wise left border color */
+.merchant-card.new {
+  border-left-color: #dc3545; /* red */
+}
+
+.merchant-card.accepted {
+  border-left-color: #ffc107; /* yellow */
+}
+
+.merchant-card.delivered {
+  border-left-color: #198754; /* green */
+}
+
+.merchant-card.cancelled {
+  border-left-color: #6c757d; /* grey */
+}
+
+.merchant-card.confirmed {
+  border-left-color: #0d6efd; /* blue */
+}

@@ -1,0 +1,98 @@
+/* PRODUCT CARD */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 130px;
+  justify-content: space-between;
+}
+
+/* Hover effect */
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+/* Added product highlight */
+.product-card.added {
+  border: 1px solid #2fa84f;
+  background: #eaffee;
+}
+
+/* PRODUCT NAME */
+.product-card .title {
+  font-size: 12px;
+  line-height: 1.2;
+  max-height: 45px;        /* 3 lines approx */
+  overflow: hidden;        /* Prevent going outside the card */
+  white-space: normal;     /* Allow wrapping */
+  word-wrap: break-word;   /* Break long words */
+}
+
+
+/* DESCRIPTION */
+.product-card .desc {
+  font-size: 10px;
+  color: #777;
+  margin: 0;
+  line-height: 12px;
+}
+
+/* PRICE */
+.product-card .price {
+  font-size: 11px;
+  font-weight: 600;
+  color: #444;
+  margin: 0;
+}
+
+/* BUTTON STYLE */
+.action-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: none;
+  font-size: 10px;
+  font-weight: 600;
+  width: 100%;
+}
+
+/* Add button */
+.action-btn.add {
+  background: #007bff;
+  color: #fff;
+}
+
+.action-btn.add:hover {
+  background: #0064d6;
+}
+
+/* Remove button */
+.action-btn.remove {
+  background: #dc3545;
+  color: #fff;
+}
+
+.action-btn.remove:hover {
+  background: #bb2937;
+}
+
+/* Grid spacing for 4 per row */
+.row.g-2 {
+  --bs-gutter-x: 6px;
+  --bs-gutter-y: 6px;
+}
+
+/* Modal */
+.modal-content {
+  border-radius: 12px;
+}
+
+.modal-content input.form-control {
+  border-radius: 8px;
+}

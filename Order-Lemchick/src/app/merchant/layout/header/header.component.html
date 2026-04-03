@@ -1,0 +1,40 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4
+                offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+
+      <div class="header d-flex align-items-center justify-content-between
+                  shadow-sm bg-white rounded-1">
+
+        <!-- Home -->
+        <button class="btn header-icon border-0"
+                routerLink="home"
+                routerLinkActive="active-tab">
+          <i class="bi bi-house-door"></i>
+        </button>
+
+        <!-- Center text -->
+        <div class="header-title">
+          Hi,
+          <span class="brand-name">{{user.name}}</span>
+        </div>
+
+        <!-- Right actions -->
+        <div class="d-flex align-items-center">
+
+          <button class="btn header-icon me-2 border-0"
+                  routerLink="merchant-orders"
+                  routerLinkActive="active-tab">
+            <i class="bi bi-journal-check"></i>
+          </button>
+
+          <button class="btn header-icon logout border-0"
+                  (click)="onLogout()">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

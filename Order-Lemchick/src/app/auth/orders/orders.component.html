@@ -1,0 +1,88 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4 
+             offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+
+      <h6 class="mb-3 mt-2">Your Orders</h6>
+
+      <!-- No Orders -->
+      <div *ngIf="orders.length === 0" class="alert alert-info">
+        You have no orders yet.
+      </div>
+
+      <!-- Orders List -->
+      <div *ngFor="let order of orders" class="card mb-3 shadow-sm">
+        <div class="card-body">
+
+          <!-- Invoice + Date -->
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h6 class="mb-1">Invoice #{{ order.invoiceNo }}</h6>
+              <small class="text-muted">{{ formatDate(order.createdAt) }}</small>
+            </div>
+
+            <button class="btn btn-outline-primary btn-sm" (click)="viewOrderDetails(order)">
+              View
+            </button>
+          </div>
+
+          <hr class="my-2">
+
+          <!-- Items By Merchant -->
+          <div *ngFor="let merchant of order.itemsByMerchant" class="mb-2">
+
+            <!-- Items + Price Row -->
+            <div class="d-flex justify-content-between align-items-start">
+
+              <!-- Items -->
+              <div>
+                <small *ngFor="let it of merchant.items.slice(0, 2)">
+                  • {{ it.name }}
+
+                  <!-- Weight Items -->
+                  <ng-container *ngIf="it.type === 'WEIGHT'">
+                    x
+                    <ng-container *ngIf="it.qty < 1; else kgBlock">
+                      {{ (it.qty * 1000) | number:'1.0-0' }} g
+                    </ng-container>
+                    <ng-template #kgBlock>{{ it.qty }} Kg</ng-template>
+                  </ng-container>
+
+                  <!-- Unit Items -->
+                  <ng-container *ngIf="it.type === 'UNIT'">
+                    x {{ it.qty }} Unit
+                  </ng-container>
+                  <br />
+                </small>
+
+                <small *ngIf="merchant.items.length > 2" class="text-muted">
+                  +{{ merchant.items.length - 2 }} more
+                </small>
+              </div>
+
+              <!-- Status + Price -->
+              <div class="text-end">
+                <span class="badge mb-1" [ngClass]="{
+          'bg-danger': merchant.status === 'new',
+          'bg-warning': merchant.status === 'accepted',
+          'bg-success': merchant.status === 'delivered',
+          'bg-secondary': merchant.status === 'cancelled',
+          'bg-primary': merchant.status === 'confirmed'
+        }">
+                  {{ merchant.status | titlecase }}
+                </span>
+
+                <div class="fw-bold fs-6">
+                  ₹{{ merchant.totalAmount }}
+                </div>
+              </div>
+
+            </div>
+            <hr class="my-2">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

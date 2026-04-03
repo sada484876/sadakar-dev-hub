@@ -1,0 +1,87 @@
+<div class="container-fluid mb-3">
+    <!-- Page Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="">Dashboard</h4>
+    </div>
+
+    <!-- Summary Cards Row -->
+    <div class="row g-3">
+
+        <!-- New Orders -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-warning text-dark">
+                <div class="card-body text-center">
+                    <h6>New Orders</h6>
+                    <h3 class="fw-bold">{{ newOrders || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Orders -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-danger text-white">
+                <div class="card-body text-center">
+                    <h6>Pending Orders</h6>
+                    <h3 class="fw-bold">{{ pendingOrders || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivered Orders -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-success text-white">
+                <div class="card-body text-center">
+                    <h6>Delivered Orders</h6>
+                    <h3 class="fw-bold">{{ completedOrders || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Orders -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-dark text-white">
+                <div class="card-body text-center">
+                    <h6>Total Orders</h6>
+                    <h3 class="fw-bold">{{ totalOrders || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Count -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-danger-subtle">
+                <div class="card-body text-center d-flex flex-column align-items-center justify-content-center">
+                    <i class="bi bi-people-fill fs-2 mb-2"></i> <!-- Icon added -->
+                    <h6>Customers</h6>
+                    <h3 class="fw-bold">{{ totalCustomers || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Merchants Count -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3" style="background:#7952b3; color:white;">
+                <div class="card-body text-center d-flex flex-column align-items-center justify-content-center">
+                    <i class="bi bi-shop fs-2 mb-2"></i> <!-- Icon added -->
+                    <h6>Merchants</h6>
+                    <h3 class="fw-bold">{{ totalMerchants || 0 }}</h3>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Total Revenue -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 rounded-3 bg-purple text-white">
+                <div class="card-body text-center d-flex flex-column align-items-center justify-content-center">
+                    <i class="bi bi-currency-rupee fs-2 mb-2"></i> <!-- Icon added -->
+                    <h6>Total Revenue</h6>
+                    <h3 class="fw-bold">{{ totalRevenue | currency:'INR':'symbol':'1.0-0' }}</h3>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

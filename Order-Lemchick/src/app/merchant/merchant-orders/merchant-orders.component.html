@@ -1,0 +1,136 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+
+      <h6 class="mb-2">Orders</h6>
+
+      <div *ngIf="loading" class="alert alert-info">
+        Loading orders...
+      </div>
+
+      <div *ngIf="!loading && orders.length === 0" class="alert alert-warning">
+        No orders found.
+      </div>
+
+      <div *ngFor="let order of orders" class="card mb-3 shadow-sm">
+        <div class="card-body pb-2">
+
+          <!-- Invoice + Status -->
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <h6 class="mb-0">Invoice: {{ order.invoiceNo }}</h6>
+            <span class="badge bg-primary">
+              {{ order.merchantStatus | titlecase }}
+            </span>
+          </div>
+
+          <!-- User + Contact + Map -->
+          <div class="d-flex justify-content-between align-items-start mb-2">
+
+            <div *ngIf="order.merchantStatus !== 'delivered'">
+              <p class="mb-1 small">
+                User: {{ order.user || 'User' }}
+              </p>
+
+              <p class="mb-1 d-flex align-items-center gap-2 small">
+                Contact: {{ order.userContact }}
+                <a [href]="'tel:' + order.userContact" class="text-success">
+                  <i class="bi bi-telephone-forward"></i>
+                </a>
+              </p>
+            </div>
+
+            <div *ngIf="order.userLatLng?.latitude && order.userLatLng?.longitude">
+              <a
+                [href]="'https://www.google.com/maps/dir/?api=1&destination='
+                  + order.userLatLng.latitude + ','
+                  + order.userLatLng.longitude"
+                target="_blank"
+                class="btn btn-outline-warning btn-sm">
+                <i class="bi bi-geo-alt-fill"></i>
+                View Route
+              </a>
+            </div>
+
+          </div>
+
+          <hr class="mt-1 mb-2">
+
+          <!-- Products -->
+          <div *ngIf="order.merchantItems?.length">
+            <div
+              *ngFor="let item of order.merchantItems"
+              class="d-flex justify-content-between mb-1">
+
+              <div class="small">
+                {{ item.name }}
+                <span *ngIf="item.qty">
+                  (
+                  <ng-container *ngIf="item.type === 'WEIGHT'">
+                    <ng-container *ngIf="item.qty < 1; else kgBlock">
+                      {{ (item.qty * 1000) | number:'1.0-0' }} g
+                    </ng-container>
+                    <ng-template #kgBlock>
+                      {{ item.qty }} Kg
+                    </ng-template>
+                  </ng-container>
+
+                  <ng-container *ngIf="item.type === 'UNIT'">
+                    {{ item.qty }} Unit
+                  </ng-container>
+                  )
+                </span>
+              </div>
+
+              <div>₹{{ item.total }}</div>
+            </div>
+          </div>
+
+          <hr class="mt-2 mb-2">
+
+          <!-- Total -->
+          <div class="d-flex justify-content-between">
+            <strong>Total:</strong>
+            <strong>₹{{ order.merchantTotalAmount }}</strong>
+          </div>
+
+          <hr class="mt-2 mb-2">
+
+          <!-- Delivery -->
+          <div *ngIf="order.deliverySlot">
+            <small class="text-muted d-block">
+              Delivery Slot:
+              {{ order.deliverySlot?.date }}
+              ({{ order.deliverySlot?.slot }})
+            </small>
+          </div>
+
+          <small class="text-muted d-block">
+            Payment: {{ order.paymentMethod }}
+          </small>
+
+          <!-- Actions -->
+          <div class="mt-3 text-end">
+
+            <button
+              *ngIf="order.merchantStatus === 'new'"
+              class="btn btn-primary btn-sm"
+              (click)="acceptOrder(order)">
+              Accept Order
+            </button>
+
+            <button
+              *ngIf="order.merchantStatus !== 'delivered'
+                  && order.merchantStatus !== 'new'"
+              class="btn btn-success btn-sm"
+              (click)="markAsDelivered(order)">
+              Mark as Delivered
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

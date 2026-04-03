@@ -1,0 +1,83 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4 offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+
+      <!-- SECTION 1: Added Products -->
+      <div *ngIf="addedProducts.length > 0" class="mb-4">
+        <h6 class="mb-3">Your Added Products</h6>
+
+        <div class="row g-2">
+          <div class="col-3" *ngFor="let product of addedProducts">
+            <div class="product-card added">
+              <h6 class="title">{{ product.name }}</h6>
+
+              <p class="desc">{{ product.description }}</p>
+
+              <span class="price">
+                ₹{{ product.price }}/{{ product.type === 'WEIGHT' ? 'kg' : 'unit' }}
+              </span>
+
+              <button class="action-btn remove" (click)="removeProduct(product)">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Available Products -->
+      <div>
+        <h6 class="mb-3">Need to Add Products</h6>
+
+        <ng-container *ngIf="remainingProducts.length > 0; else noProducts">
+          <div class="row g-2">
+            <div class="col-3" *ngFor="let product of remainingProducts">
+              <div class="product-card">
+                <h6 class="title">{{ product.name }}</h6>
+
+                <button class="action-btn add" (click)="openAddModal(product)">
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #noProducts>
+          <p class="text-muted mt-3">No products found in this category.</p>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRICE MODAL -->
+<div class="modal fade" id="addProductModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">{{ selectedProduct?.name }}</h5>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+      </div>
+
+      <label class="mt-2">{{ priceLabel }}</label>
+      <input type="number" class="form-control mt-1" [(ngModel)]="enteredPrice" maxlength="4" pattern="^[1-9]\d{4}$">
+
+      <label class="mt-3">Short Description</label>
+      <input
+        type="text"
+        class="form-control mt-1"
+        [(ngModel)]="enteredDescription"
+        maxlength="15"
+        placeholder="Max 15 characters"
+      >
+
+      <button class="btn btn-success w-100 mt-3 fw-bold" (click)="addProduct()">
+        ADD
+      </button>
+
+    </div>
+  </div>
+</div>

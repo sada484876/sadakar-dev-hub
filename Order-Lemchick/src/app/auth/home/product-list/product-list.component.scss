@@ -1,0 +1,99 @@
+/* ========== CARD / PRODUCT LIST ========== */
+
+.card {
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Product image */
+.product-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Quantity text */
+.qty-text {
+  min-width: 45px;
+  text-align: center;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Add to cart button */
+.add-icon-btn {
+  background: #ffb300;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 8px 0;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-icon-btn:hover {
+  background: #ffa000;
+  transform: translateY(-1px);
+}
+
+/* ========== SEARCH BAR ========== */
+
+.search-box {
+  position: relative;
+  height: 36px;
+  background: #fff;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.search-box i {
+  font-size: 14px;
+  color: #999;
+  margin-right: 6px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  background: transparent;
+}
+
+/* ========== STICKY HEADER ========== */
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  /* Glass effect (no white block, no see-through) */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Header layout */
+.header-inner {
+  height: 56px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+}

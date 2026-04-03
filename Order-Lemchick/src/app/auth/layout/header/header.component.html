@@ -1,0 +1,48 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4 offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4">
+
+      <!-- Header with Menu (Left) and Cart (Right) -->
+      <div class="top-header-container">
+        <div class="header-menu">
+
+          <!-- HOME -->
+          <div class="side-menu-item" [class.active]="activeTab === 'home'" (click)="activeTab = 'home'"
+            routerLink="/layout/home" routerLinkActive="active">
+            <div class="icon-circle">
+              <i class="bi bi-house"></i>
+            </div>
+            <span class="side-label">Home</span>
+          </div>
+
+          <!-- ORDERS -->
+          <div class="side-menu-item" [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'"
+            routerLink="/layout/orders" routerLinkActive="active">
+            <div class="icon-circle">
+              <i class="bi bi-bag-check"></i>
+            </div>
+            <span class="side-label">Orders</span>
+          </div>
+
+          <!-- CART -->
+          <div class="side-menu-item" [class.active]="activeTab === 'cart'" (click)="activeTab = 'cart'"
+            routerLink="/layout/cart" routerLinkActive="active">
+            <div class="icon-circle position-relative">
+              <i class="bi bi-cart"></i>
+
+              <!-- <span class="cart-badge" *ngIf="cartCount">{{ cartCount }}</span> -->
+            </div>
+            <span class="side-label">Cart</span>
+          </div>
+
+          <!-- Logout -->
+          <div class="side-menu-item logout-item" (click)="logout()">
+            <div class="icon-circle">
+              <i class="bi bi-box-arrow-right"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>

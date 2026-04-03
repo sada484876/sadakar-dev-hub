@@ -1,0 +1,110 @@
+<div class="container mb-3">
+
+  <h4 class="mb-3">Slot Configuration</h4>
+
+  <div class="row g-3">
+
+    <!-- SAME DAY SLOT SETTINGS (LEFT) -->
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <strong>Same Day Slot Settings</strong>
+        </div>
+        <div class="card-body">
+
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox"
+                   [(ngModel)]="form.sameDayEnabled"
+                   id="sameDayEnabled">
+            <label class="form-check-label" for="sameDayEnabled">Enable Same Day Slots</label>
+          </div>
+
+          <div *ngIf="form.sameDayEnabled">
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Start Time</label>
+                <input type="time" [(ngModel)]="form.sameDayStartTime" class="form-control">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>End Time</label>
+                <input type="time" [(ngModel)]="form.sameDayEndTime" class="form-control">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Cutoff Minutes</label>
+                <input type="number" [(ngModel)]="form.sameDayCutoffMinutes" min="0"
+                       class="form-control">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Slot Duration (minutes)</label>
+                <input type="number" [(ngModel)]="form.sameDaySlotDuration" min="1"
+                       class="form-control">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULED SLOTS SETTINGS (RIGHT) -->
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <strong>Scheduled Slot Settings</strong>
+        </div>
+        <div class="card-body">
+
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox"
+                   [(ngModel)]="form.scheduledEnabled"
+                   id="scheduledEnabled">
+            <label class="form-check-label" for="scheduledEnabled">Enable Scheduled Slots</label>
+          </div>
+
+          <div *ngIf="form.scheduledEnabled">
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Start Time</label>
+                <input type="time" [(ngModel)]="form.scheduledStartTime" class="form-control">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>End Time</label>
+                <input type="time" [(ngModel)]="form.scheduledEndTime" class="form-control">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Days Allowed</label>
+                <input type="number" [(ngModel)]="form.scheduledDays" min="1"
+                       class="form-control">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Slot Duration (minutes)</label>
+                <input type="number" [(ngModel)]="form.scheduledSlotDuration" min="1"
+                       class="form-control">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SAVE -->
+  <button class="btn btn-primary w-100 mt-3" (click)="saveSettings()">
+    Save Settings
+  </button>
+
+</div>

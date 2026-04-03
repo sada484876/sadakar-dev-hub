@@ -1,0 +1,61 @@
+<!-- HEADER -->
+<div class="content-header bg-white header-height border-bottom shadow-sm">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+      <img src="assets/images/logo.png" alt="Logo" class="rounded-circle me-3" width="45" height="45">
+      <h2 class="mb-0 me-2">S Y S S A A</h2>
+    </div>
+
+    <div class="d-flex align-items-center">
+      <div class="user-info text-end me-5 d-none d-md-block">
+        <span class="user-name">{{ user?.data.name }}</span>
+        <p class="user-role mb-0">{{ user?.data.role }}</p>
+      </div>
+
+      <i class="bi bi-box-arrow-right fs-4 text-danger logout" role="button" (click)="onLogout()"></i>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout-container">
+
+  <!-- DESKTOP SIDEBAR -->
+  <div class="sidebar d-none d-md-block">
+    <div *ngFor="let section of menu" class="menu-section">
+      <div class="section-title">{{ section.title }}</div>
+      <a *ngFor="let item of section.links"
+         [routerLink]="item.url"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="d-flex align-items-center gap-2">
+        <i class="bi" [ngClass]="item.icon"></i>
+        <span>{{ item.title }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MOBILE HORIZONTAL SIDEBAR -->
+<div class="mobile-sidebar d-md-none">
+  <div class="mobile-sidebar-scroll">
+    <ng-container *ngFor="let section of menu">
+      <ng-container *ngFor="let item of section.links">
+        <div class="mobile-icon"
+             [routerLink]="item.url"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+          <i class="bi" [ngClass]="item.icon"></i>
+          <span class="mobile-label">{{ item.title }}</span>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="content-area">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>
